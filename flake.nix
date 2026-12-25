@@ -10,7 +10,7 @@
     {
         devShells = forAllSystems (_: pkgs: {
             default = pkgs.mkShell {
-                name = "aocdotpy-dev";
+                name = "aoc2026-dev";
                 packages = with pkgs; [
                     python315
                     ruff
