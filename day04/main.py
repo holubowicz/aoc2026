@@ -24,7 +24,7 @@ def verify_barcode_sequence(barcode: str, sequence: str) -> bool:
     return True
 
 
-def find_sequence_1(barcode: str) -> str:
+def find_sequence(barcode: str) -> str:
     colors = set(barcode.replace(ANY_COLOR, ""))
     if not colors:
         return ANY_COLOR
@@ -53,56 +53,34 @@ def find_sequence_1(barcode: str) -> str:
 
 
 def part1(puzzle_input: Input) -> Result:
-    return sum([len(find_sequence_1(barcode)) for barcode in puzzle_input])
+    return sum([len(find_sequence(barcode)) for barcode in puzzle_input])
 
 
-def is_color_viable(barcode: str, color: str, idx: int) -> bool:
-    barcode_len = len(barcode)
+def is_length_viable(barcode: str, length: int) -> bool:
+    for mod in range(length):
+        seen_color = None
 
-    min_step = idx + 1
-    max_step = len(barcode) // 2
+        for i in range(mod, len(barcode), length):
+            ch = barcode[i]
 
-    for step in range(min_step, max_step + 1):
-        for i in range(idx + step, barcode_len, step):
-            if barcode[i] == ANY_COLOR or barcode[i] == color:
-                return True
-
-    return False
-
-
-def find_sequence_2(barcode: str) -> str:
-    colors = set(barcode.replace(ANY_COLOR, ""))
-    if not colors:
-        return ANY_COLOR
-
-    candidates = [""]
-    for idx, ch in enumerate(barcode):
-        new_candidates = []
-
-        for candidate in candidates:
-            if ch != ANY_COLOR:
-                new_candidate = candidate + ch
-                if verify_barcode_sequence(barcode, new_candidate):
-                    return new_candidate
-                new_candidates.append(new_candidate)
+            if ch == ANY_COLOR:
                 continue
 
-            for color in colors:
-                if not is_color_viable(barcode, color, idx):
-                    continue
-                new_candidate = candidate + color
-                if verify_barcode_sequence(barcode, new_candidate):
-                    return new_candidate
-                new_candidates.append(new_candidate)
+            if seen_color is None:
+                seen_color = ch
+            elif seen_color != ch:
+                return False
 
-        candidates = new_candidates
-        print(idx, len(new_candidates))
+    return True
 
+
+def find_sequence_len(barcode: str) -> int:
+    for length in range(1, len(barcode) + 1):
+        if is_length_viable(barcode, length):
+            return length
     raise RuntimeError("This should never have happened")
 
 
 def part2(puzzle_input: Input) -> Result:
     barcode = "".join(puzzle_input)
-    sequence = find_sequence_2(barcode)
-    print(sequence)
-    return len(sequence)
+    return find_sequence_len(barcode)
