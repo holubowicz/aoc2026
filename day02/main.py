@@ -10,9 +10,7 @@ POSITIONS = {waypoint: position for position, waypoint in enumerate(SEQUENCE)}
 
 
 def prepare_input(filename: Path) -> Input:
-    with open(filename, "r") as f:
-        puzzle_input = f.readline().strip()
-    return puzzle_input
+    return filename.read_text()
 
 
 def calculate_total_distance(puzzle_input: Input) -> Result:

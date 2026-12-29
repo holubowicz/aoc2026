@@ -5,13 +5,10 @@ type Result = int
 
 
 def prepare_input(filename: Path) -> Input:
-    with open(filename, "r") as f:
-        puzzle_input = {
-            y: [x for x, point in enumerate(row.strip()) if point == "#"]
-            for y, row in enumerate(f)
-        }
-
-    return puzzle_input
+    return {
+        y: [x for x, point in enumerate(row.strip()) if point == "#"]
+        for y, row in enumerate(filename.read_text().splitlines())
+    }
 
 
 def part1(puzzle_input: Input) -> Result:

@@ -31,11 +31,9 @@ class Button:
 
 
 def prepare_input(filename: Path) -> Input:
-    with open(filename, "r") as f:
-        line = f.readline()
-
     puzzle_input = []
-    for value in line.split(" "):
+
+    for value in filename.read_text().split(" "):
         value = value.strip("[]")
 
         if value in ["bksp", "oct"]:

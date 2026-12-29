@@ -7,9 +7,7 @@ ANY_COLOR = "?"
 
 
 def prepare_input(filename: Path) -> Input:
-    with open(filename, "r") as f:
-        puzzle_input = [line.strip() for line in f]
-    return puzzle_input
+    return filename.read_text().splitlines()
 
 
 def verify_barcode_sequence(barcode: str, sequence: str) -> bool:

@@ -7,9 +7,7 @@ type Result = int
 
 
 def prepare_input(filename: Path) -> Input:
-    with open(filename, "r") as f:
-        puzzle_input = [int(line) for line in f]
-    return puzzle_input
+    return [int(line) for line in filename.read_text().splitlines()]
 
 
 def part1(puzzle_input: Input) -> Result:
